@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Question</title>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+body {
+    text-align: center;
+    font-family: Arial;
+    margin-top: 100px;
+    background: linear-gradient(to right, #ff9a9e, #fad0c4);
+}
+
+h1 {
+    font-size: 45px;
+}
+
+button {
+    font-size: 22px;
+    padding: 15px 35px;
+    margin: 20px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#yesBtn { background: #28a745; color: white; }
+#noBtn { background: #dc3545; color: white; }
+</style>
+</head>
+<body>
+
+<h1>Will you be my girlfriend? (oficial) 🙏</h1>
+
+<button id="yesBtn">Yes</button>
+<button id="noBtn">No</button>
+
+<audio id="yeySound">
+    <source src="yey.mp3.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let yesBtn = document.getElementById("yesBtn");
+let noBtn = document.getElementById("noBtn");
+let sound = document.getElementById("yeySound");
+
+let yesSize = 1;
+let noSize = 1;
+
+yesBtn.onclick = function() {
+
+    sound.currentTime = 0;
+    sound.play().catch(err => console.log("Autoplay blocked"));
+
+    confetti({
+        particleCount: 250,
+        spread: 120,
+        origin: { y: 0.6 }
+    });
+
+    setTimeout(() => {
+        window.location.href = "now.html";
+    }, 3500);
+};
+
+noBtn.onclick = function() {
+    noSize -= 0.1;
+    yesSize += 0.2;
+
+    if (noSize < 0.2) noSize = 0.2;
+
+    noBtn.style.transform = "scale(" + noSize + ")";
+    yesBtn.style.transform = "scale(" + yesSize + ")";
+};
+</script>
+
+</body>
+</html>
